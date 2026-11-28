@@ -1,0 +1,229 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Av}{\mathrm{Av}}
+\newcommand{\ct}{\mathrm{ct}}
+\newcommand{\inv}{\mathrm{inv}}
+\newcommand{\rc}{\mathrm{rc}}
+\newcommand{\id}{\mathrm{id}}
+
+\title{Cycle Type Is a Graph Invariant for $\Av(3421, 4312)$}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjectures~8.3 and~8.5 of Mandrick, Tenner, and Vatter (\emph{Reflections in graphs}, arXiv:2611.33575, November 2026): if two permutations $\sigma, \tau \in \Av(3421, 4312)$ have isomorphic inversion graphs $G_\sigma \cong G_\tau$, then $\sigma$ and $\tau$ have the same cycle type (and in particular the same number of cycles and the same reflection length). The proof is completely analytical, valid for all lengths $n \ge 1$, and uses the modular decomposition of permutation graphs together with Gallai's theorem on prime comparability graphs, a classification of skew-decomposable members of $\Av(3421, 4312)$, and a $\{-1,0,+1\}$ shift bound on non-monotone modules inside inflations of simple permutations.
+\end{abstract}
+
+\section{Preliminaries and Main Result}
+
+A permutation $\pi$ of length $n$ is written in one-line notation as $\pi = \pi(1)\pi(2)\cdots \pi(n)$ (bijection on $[n]=\{1,\dots,n\}$; in index calculations we occasionally work on $\{0,\dots,n-1\}$ with the same conventions). Its \emph{inversion graph} $G_\pi$ has vertex set $[n]$ and an undirected edge $\{i,j\}$ ($i < j$) whenever $\pi(i) > \pi(j)$. The \emph{cycle type} $\ct(\pi)$ is the multiset of lengths of the disjoint cycles of $\pi$, and $c(\pi) = |\ct(\pi)|$ is its number of cycles. The \emph{reflection length} of $\pi$ is $\ell'(\pi) = n - c(\pi)$.
+
+We write $\iota_k = 12\cdots k$ and $\delta_k = k(k-1)\cdots 1$ for the increasing and decreasing permutations of length $k$. For permutations $\alpha \in S_a$ and $\beta \in S_b$:
+\begin{itemize}
+\item the \emph{direct sum} $\alpha \oplus \beta \in S_{a+b}$ places $\beta$ above and to the right of $\alpha$, so $G_{\alpha\oplus\beta} = G_\alpha \sqcup G_\beta$ (disjoint union) and $\ct(\alpha\oplus\beta) = \ct(\alpha) \uplus \ct(\beta)$;
+\item the \emph{skew sum} $\alpha \ominus \beta \in S_{a+b}$ places $\alpha$ above and to the left of $\beta$, so $G_{\alpha\ominus\beta} = G_\alpha \vee G_\beta$ (graph join).
+\end{itemize}
+More generally, given $\pi \in S_m$ and $\alpha_1,\dots,\alpha_m$ of lengths $k_1,\dots,k_m$, the \emph{inflation} $\sigma = \pi[\alpha_1,\dots,\alpha_m]$ of length $n = \sum_{i=1}^m k_i$ replaces each entry $(i, \pi(i))$ of $\pi$ by an order-isomorphic copy of $\alpha_i$. Explicitly, writing
+\[
+s_i = \sum_{j < i} k_j, \qquad t_i = \sum_{\pi(j) < \pi(i)} k_j,
+\]
+the $i$-th block occupies the position interval $I_i = \{s_i+1,\dots,s_i+k_i\}$ and maps bijectively onto the value interval $J_i = \{t_i+1,\dots,t_i+k_i\}$ via
+\begin{equation}\label{eq:block-map}
+\sigma(s_i + x) = t_i + \alpha_i(x) \qquad \text{for } x \in \{1,\dots,k_i\}.
+\end{equation}
+A permutation $\pi$ of length $m \ge 4$ is \emph{simple} (or \emph{prime}) if it has no proper non-trivial interval (contiguous block of positions mapping to a contiguous block of values); equivalently, $G_\pi$ is a prime graph under modular decomposition (both $G_\pi$ and $\overline{G_\pi}$ are connected and $G_\pi$ has no proper non-trivial module).
+
+In \cite[Section~8]{MTV26}, Mandrick, Tenner, and Vatter conjectured that the number of cycles (Conjecture~8.3) and more strongly the full cycle type (Conjecture~8.5) are graph invariants on $\Av(3421, 4312)$. We prove both conjectures.
+
+\begin{theorem}[Proof of Conjecture~8.5 of \cite{MTV26}]\label{thm:main}
+For all $\sigma, \tau \in \Av(3421, 4312)$, if $G_\sigma \cong G_\tau$, then $\ct(\sigma) = \ct(\tau)$.
+\end{theorem}
+
+\begin{corollary}[Proof of Conjecture~8.3 of \cite{MTV26}]\label{cor:count}
+For all $\sigma, \tau \in \Av(3421, 4312)$, if $G_\sigma \cong G_\tau$, then $c(\sigma) = c(\tau)$ and $\ell'(\sigma) = \ell'(\tau)$.
+\end{corollary}
+
+\section{Symmetries and the Stitching Lemma}
+
+Let $w_0 \in S_n$ denote the reversal involution $w_0(i) = n+1-i$. For $\pi \in S_n$, its \emph{inverse} is $\pi^{-1}$ and its \emph{reverse-complement} is $\pi^{\rc} = w_0 \circ \pi \circ w_0$.
+
+\begin{lemma}[Symmetries]\label{lem:sym}
+For every $\pi \in S_n$, all four permutations in $\mathcal{S}(\pi) = \{\pi, \pi^{-1}, \pi^{\rc}, (\pi^{-1})^{\rc}\}$ have isomorphic inversion graphs and identical cycle types. Moreover, $\Av(3421, 4312)$ is closed under $\mathcal{S}(\cdot)$.
+\end{lemma}
+
+\begin{proof}
+For $i < j$, we have $\pi(i) > \pi(j)$ if and only if $\pi(j) < \pi(i)$ and $\pi^{-1}(\pi(j)) = j > i = \pi^{-1}(\pi(i))$, so $\pi$ itself is a graph isomorphism $G_\pi \to G_{\pi^{-1}}$. Similarly, $w_0$ is a graph isomorphism $G_\pi \to G_{\pi^{\rc}}$ since $i < j$ and $\pi(i) > \pi(j)$ hold if and only if $w_0(j) < w_0(i)$ and $\pi^{\rc}(w_0(j)) = w_0(\pi(j)) > w_0(\pi(i)) = \pi^{\rc}(w_0(i))$. Inverting every cycle preserves cycle lengths, so $\ct(\pi^{-1}) = \ct(\pi)$, and $\pi^{\rc} = w_0 \pi w_0^{-1}$ is conjugate to $\pi$ in $S_n$, so $\ct(\pi^{\rc}) = \ct(\pi)$. Finally, direct calculation gives $3421^{-1} = 4312$, $4312^{-1} = 3421$, $3421^{\rc} = 4312$, and $4312^{\rc} = 3421$, so $\Av(3421, 4312)$ is invariant under both operations.
+\end{proof}
+
+For any permutation $\alpha \in S_k$, we define two marked cycle-type invariants:
+\begin{itemize}
+\item In $1 \ominus \alpha \in S_{k+1}$ (where $(1\ominus\alpha)(1) = k+1$ and $(1\ominus\alpha)(x+1) = \alpha(x)$ for $1 \le x \le k$), let $\ell_1(1 \ominus \alpha)$ be the length of the cycle containing $1$, and let $\ct_{\ne 1}(1 \ominus \alpha)$ be the multiset of lengths of all other cycles.
+\item In $\alpha \ominus 1 \in S_{k+1}$ (where $(\alpha\ominus 1)(x) = \alpha(x)+1$ for $1 \le x \le k$ and $(\alpha\ominus 1)(k+1) = 1$), let $\ell_{k+1}(\alpha \ominus 1)$ be the length of the cycle containing $k+1$, and let $\ct_{\ne k+1}(\alpha \ominus 1)$ be the multiset of lengths of all other cycles.
+\end{itemize}
+Note that $(1 \ominus \alpha)^{\rc} = \alpha^{\rc} \ominus 1$ and the conjugation $w_0$ maps $1 \leftrightarrow k+1$, so
+\begin{equation}\label{eq:rc-marked}
+\bigl(\ell_1(1 \ominus \alpha),\; \ct_{\ne 1}(1 \ominus \alpha)\bigr) = \bigl(\ell_{k+1}(\alpha^{\rc} \ominus 1),\; \ct_{\ne k+1}(\alpha^{\rc} \ominus 1)\bigr).
+\end{equation}
+
+\begin{lemma}[Stitching Lemma]\label{lem:stitch}
+Let $\sigma \in S_n$ and let $I = \{s+1,\dots,s+k\} \subseteq [n]$ be a contiguous block on which $\sigma(s+x) = t + \alpha(x)$ ($1 \le x \le k$) for some $\alpha \in S_k$.
+\begin{enumerate}
+\item If $t = s$, then $\sigma$ restricts to a bijection on $I$ with cycle type $\ct(\alpha)$.
+\item If $t = s + 1$, then replacing $\alpha$ by any $\beta \in S_k$ with $\bigl(\ell_{k+1}(\beta\ominus 1), \ct_{\ne k+1}(\beta\ominus 1)\bigr) = \bigl(\ell_{k+1}(\alpha\ominus 1), \ct_{\ne k+1}(\alpha\ominus 1)\bigr)$ leaves $\ct(\sigma)$ unchanged.
+\item If $t = s - 1$, then replacing $\alpha$ by any $\beta \in S_k$ with $\bigl(\ell_1(1\ominus\beta), \ct_{\ne 1}(1\ominus\beta)\bigr) = \bigl(\ell_1(1\ominus\alpha), \ct_{\ne 1}(1\ominus\alpha)\bigr)$ leaves $\ct(\sigma)$ unchanged.
+\end{enumerate}
+Moreover, for any direct sum $\alpha = \alpha_1 \oplus \cdots \oplus \alpha_r$,
+\begin{equation}\label{eq:direct-stitch}
+\ell_1(1 \ominus \alpha) = 1 + \sum_{j=1}^r \bigl(\ell_1(1 \ominus \alpha_j) - 1\bigr),
+\qquad
+\ct_{\ne 1}(1 \ominus \alpha) = \biguplus_{j=1}^r \ct_{\ne 1}(1 \ominus \alpha_j).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Part~(1) is immediate because $\sigma(s+x) = s+\alpha(x)$ conjugates $\alpha$ onto $I$.
+
+For Part~(2), assume $t = s + 1$, so $\sigma(I) = \{s+2,\dots,s+k+1\} = (I \setminus \{s+1\}) \cup \{s+k+1\}$. Let $\hat{\alpha} = \alpha \ominus 1 \in S_{k+1}$; then for every $x \in \{1,\dots,k\}$, $\sigma(s+x) = s + \hat{\alpha}(x)$. In $\hat{\alpha}$, the cycle containing $k+1$ has the form
+\[
+k+1 \xrightarrow{\hat{\alpha}} 1 \xrightarrow{\hat{\alpha}} \hat{\alpha}(1) \xrightarrow{\hat{\alpha}} \cdots \xrightarrow{\hat{\alpha}} x^* \xrightarrow{\hat{\alpha}} k+1,
+\]
+visiting $\ell_{k+1}(\hat{\alpha}) - 1$ elements of $\{1,\dots,k\}$. Shifting by $+s$, the restriction $\sigma|_I$ consists of: (a)~a single directed path from $s+1$ to $s+k+1$ visiting $\ell_{k+1}(\hat{\alpha}) - 1$ vertices of $I$, and (b)~cycles contained entirely in $I$ whose multiset of lengths is $\ct_{\ne k+1}(\hat{\alpha})$. On the complement $[n] \setminus I$, $\sigma$ is a bijection from $[n] \setminus I$ to $([n] \setminus I \setminus \{s+k+1\}) \cup \{s+1\}$, so $\sigma|_{[n]\setminus I}$ consists of a single directed path from $s+k+1$ to $s+1$ of some length $L_{\mathrm{ext}} \ge 1$ together with cycles contained in $[n]\setminus I$. Stitching the two paths yields a single cycle of length $L_{\mathrm{ext}} + \ell_{k+1}(\hat{\alpha}) - 1$, while all other cycles are unchanged. Replacing $\alpha$ by $\beta$ leaves $\sigma|_{[n]\setminus I}$ unchanged and preserves both $\ell_{k+1}$ and $\ct_{\ne k+1}$, hence preserves $\ct(\sigma)$.
+
+For Part~(3), assume $t = s - 1$, so $\sigma(I) = \{s,\dots,s+k-1\} = (I \setminus \{s+k\}) \cup \{s\}$. Let $\tilde{\alpha} = 1 \ominus \alpha \in S_{k+1}$. For $y \in \{2,\dots,k+1\}$ (setting $x = y-1 \in \{1,\dots,k\}$), we have $s + x = (s-1) + y$ and $\sigma((s-1)+y) = (s-1) + \alpha(y-1) = (s-1) + \tilde{\alpha}(y)$. The cycle of $\tilde{\alpha}$ containing $1$ is
+\[
+1 \xrightarrow{\tilde{\alpha}} k+1 \xrightarrow{\tilde{\alpha}} \tilde{\alpha}(k+1) \xrightarrow{\tilde{\alpha}} \cdots \xrightarrow{\tilde{\alpha}} y^* \xrightarrow{\tilde{\alpha}} 1,
+\]
+visiting $\ell_1(\tilde{\alpha})-1$ vertices of $\{2,\dots,k+1\}$. Shifting by $+(s-1)$, $\sigma|_I$ consists of a single directed path from $s+k$ to $s$ visiting $\ell_1(\tilde{\alpha})-1$ vertices of $I$, plus internal cycles of multiset $\ct_{\ne 1}(\tilde{\alpha})$. As in Part~(2), this path stitches with the unique external path from $s$ to $s+k$ in $[n]\setminus I$, so preserving $(\ell_1(1\ominus\alpha), \ct_{\ne 1}(1\ominus\alpha))$ preserves $\ct(\sigma)$.
+
+Finally, for~\eqref{eq:direct-stitch}, let $k_j = |\alpha_j|$, $L_j = 2 + \sum_{u < j} k_u$, and $R_j = L_j + k_j - 1$ (with $R_0 = 1$ and $R_r = n+1$). In $q = 1 \ominus (\alpha_1 \oplus \cdots \oplus \alpha_r)$, we have $q(1) = R_r$, and on each interval $I_j = \{L_j,\dots,R_j\}$ the map $q$ has shift $t_j - s_j = -1$ with pattern $\alpha_j$. By the proof of Part~(3), $q|_{I_j}$ consists of a directed path from $R_j$ to $L_j - 1 = R_{j-1}$ visiting $\ell_1(1\ominus\alpha_j)-1$ vertices of $I_j$ together with internal cycles of multiset $\ct_{\ne 1}(1\ominus\alpha_j)$. Concatenating $1 \xrightarrow{q} R_r \leadsto R_{r-1} \leadsto \cdots \leadsto R_1 \leadsto R_0 = 1$ yields~\eqref{eq:direct-stitch}.
+\end{proof}
+
+\section{Marked Cycle Type on $\Av(312, 3421)$}
+
+\begin{lemma}[Marked Invariance on $\Av(312, 3421)$]\label{lem:av312}
+If $\alpha, \beta \in \Av(312, 3421)$ satisfy $G_\alpha \cong G_\beta$, then
+\[
+\bigl(\ell_1(1\ominus\alpha),\; \ct_{\ne 1}(1\ominus\alpha)\bigr) = \bigl(\ell_1(1\ominus\beta),\; \ct_{\ne 1}(1\ominus\beta)\bigr).
+\]
+Symmetrically, if $\alpha, \beta \in \Av(231, 4312)$ satisfy $G_\alpha \cong G_\beta$, then
+\[
+\bigl(\ell_{n+1}(\alpha\ominus 1),\; \ct_{\ne n+1}(\alpha\ominus 1)\bigr) = \bigl(\ell_{n+1}(\beta\ominus 1),\; \ct_{\ne n+1}(\beta\ominus 1)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+The second statement follows immediately from the first via~\eqref{eq:rc-marked}, since $\alpha \mapsto \alpha^{\rc}$ maps $\Av(231, 4312)$ onto $\Av(312, 3421)$ while preserving $G_\alpha$.
+
+We prove the first statement by induction on $n = |\alpha| = |\beta|$. The base case $n = 1$ is trivial ($\alpha = \beta = 1$). Suppose $n \ge 2$ and let $G = G_\alpha \cong G_\beta$. Since both $2413$ (via $413$) and $3142$ (via $312$) contain $312$, every permutation in $\Av(312)$ is separable; hence $G$ is a cograph, so either $G$ is disconnected or $\overline{G}$ is disconnected.
+
+\emph{Case 1: $G$ is disconnected.} Then $\alpha = \alpha_1 \oplus \cdots \oplus \alpha_r$ and $\beta = \beta_1 \oplus \cdots \oplus \beta_r$ ($r \ge 2$), where the connected components $\{G_{\alpha_j}\}$ and $\{G_{\beta_j}\}$ match up to isomorphism. Each $\alpha_j, \beta_j \in \Av(312, 3421)$ has length $< n$, so by the induction hypothesis their pairs $(\ell_1(1\ominus\cdot), \ct_{\ne 1}(1\ominus\cdot))$ match as multisets. By~\eqref{eq:direct-stitch}, the pair for $1 \ominus \alpha$ equals the pair for $1 \ominus \beta$.
+
+\emph{Case 2: $\overline{G}$ is disconnected.} Write $\alpha = \gamma_1 \ominus \cdots \ominus \gamma_k$ ($k \ge 2$) as a skew sum of $\ominus$-indecomposable permutations. For every $i \ge 2$, $\gamma_i$ cannot contain $12$ (otherwise any element of $\gamma_1$ together with $12$ in $\gamma_i$ would form $312$ in $\alpha$). Since $\gamma_i$ is $\ominus$-indecomposable and avoids $12$, we must have $|\gamma_i| = 1$ for all $i \ge 2$, so $\alpha = \gamma_1 \ominus \delta_{k-1}$.
+\begin{itemize}
+\item If $k \ge 3$, then $\delta_{k-1}$ contains $21$, so $\gamma_1$ cannot contain $12$ (otherwise $12 \ominus 21 = 3421$ appears in $\alpha$). Since $\gamma_1$ is $\ominus$-indecomposable, $|\gamma_1| = 1$ and $\alpha = \delta_k$ (so $G = K_k$ and $\beta = \delta_k = \alpha$).
+\item If $k = 2$ and $|\gamma_1| = 1$, then $\alpha = \delta_2 = \beta$.
+\item If $k = 2$ and $|\gamma_1| \ge 2$, then $\alpha = \gamma_1 \ominus 1$. Because $\gamma_1 \ominus 1$ avoids $3421 = 231 \ominus 1$, $\gamma_1$ avoids $231$; since $\gamma_1$ also avoids $312$, $\gamma_1 \in \Av(231, 312)$ is a \emph{layered} permutation, i.e., a direct sum $\delta_{a_1} \oplus \cdots \oplus \delta_{a_r}$ ($r \ge 2$ since $\gamma_1$ is $\ominus$-indecomposable). Thus $G = (K_{a_1} \sqcup \cdots \sqcup K_{a_r}) \vee K_1$ is not complete and has a unique universal vertex (whose deletion leaves $G_{\gamma_1} = K_{a_1} \sqcup \cdots \sqcup K_{a_r}$). The same holds for $\beta = \gamma_1' \ominus 1$, so $G_{\gamma_1} \cong G_{\gamma_1'}$ and the multiset of clique sizes $\{a_1,\dots,a_r\}$ is identical. In $1 \ominus \alpha = 1 \ominus \gamma_1 \ominus 1$, the first and last entries form the $2$-cycle $(1, n+1)$, while the middle entries act as $\gamma_1$ shifted by $+1$. Hence $\ell_1(1 \ominus \alpha) = 2$ and $\ct_{\ne 1}(1 \ominus \alpha) = \ct(\gamma_1)$, which is determined by the multiset $\{a_1,\dots,a_r\}$ (each $\delta_a$ contributes $\lfloor a/2 \rfloor$ $2$-cycles and one $1$-cycle if $a$ is odd). Thus $\bigl(\ell_1(1\ominus\alpha), \ct_{\ne 1}(1\ominus\alpha)\bigr) = \bigl(\ell_1(1\ominus\beta), \ct_{\ne 1}(1\ominus\beta)\bigr)$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Structure of Series and Prime Nodes in $\Av(3421, 4312)$}
+
+\begin{lemma}[Series Classification]\label{lem:series}
+Let $\sigma = \alpha_1 \ominus \cdots \ominus \alpha_k \in \Av(3421, 4312)$ ($k \ge 2$) be a skew sum of $\ominus$-indecomposable permutations. Then exactly one of the following holds:
+\begin{enumerate}
+\item $\sigma = \delta_k$ (all $|\alpha_i| = 1$, $G_\sigma = K_k$);
+\item $k = 2$ and $\sigma = \iota_a \ominus \iota_b$ with $a, b \ge 2$ ($G_\sigma = K_{a,b}$);
+\item $k = 3$ and $\sigma = 1 \ominus \alpha \ominus 1$ where $|\alpha| \ge 2$ is $\ominus$-indecomposable and layered ($\alpha \in \Av(231, 312)$);
+\item $k = 2$ and $\sigma = 1 \ominus \alpha$ (with $\alpha \in \Av(312, 3421)$) or $\sigma = \alpha \ominus 1$ (with $\alpha \in \Av(231, 4312)$), where $|\alpha| \ge 2$ is $\ominus$-indecomposable.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Every $\ominus$-indecomposable permutation $\alpha_i$ of length $\ge 2$ is not decreasing and therefore contains $12$. If $i \ge 3$, picking one element from $\alpha_1$ and one from $\alpha_2$ yields a $21$ above and left of $12$ in $\alpha_i$, forming $4312$, a contradiction. Similarly, if $i \le k-2$, picking one element from $\alpha_{k-1}$ and one from $\alpha_k$ yields a $21$ below and right of $12$ in $\alpha_i$, forming $3421$, a contradiction. Thus every index $i$ with $|\alpha_i| \ge 2$ satisfies $i \le 2$ and $i \ge k-1$.
+
+If $k \ge 4$, no such $i$ exists, giving~(1). If $k = 3$, only $i = 2$ can have $|\alpha_2| \ge 2$; if $|\alpha_2| = 1$ we get~(1), and if $|\alpha_2| \ge 2$ then $\sigma = 1 \ominus \alpha_2 \ominus 1$, which avoids $3421 = 231 \ominus 1$ and $4312 = 1 \ominus 312$ if and only if $\alpha_2 \in \Av(231, 312)$ (layered), giving~(3). If $k = 2$: when $|\alpha_1| = |\alpha_2| = 1$ we get~(1); when exactly one has length $\ge 2$ we get~(4) (noting that $1 \ominus \alpha \in \Av(3421,4312) \iff \alpha \in \Av(312,3421)$ and $\alpha \ominus 1 \in \Av(3421,4312) \iff \alpha \in \Av(231,4312)$); when both $|\alpha_1|, |\alpha_2| \ge 2$, both contain $12$, so neither can contain $21$ (else $21 \ominus 12 = 4312$ or $12 \ominus 21 = 3421$), forcing $\alpha_1 = \iota_a$ and $\alpha_2 = \iota_b$, giving~(2).
+\end{proof}
+
+\begin{lemma}[Shift Bound at Prime Nodes]\label{lem:shift}
+Let $\sigma = \pi[\alpha_1,\dots,\alpha_m] \in \Av(3421, 4312)$ be an inflation of a permutation $\pi \in S_m$. Suppose $\alpha_i$ is non-monotone (contains both $12$ and $21$). Define
+\[
+S_{\mathrm{below}}(i) = \sum_{\substack{j > i \\ \pi(j) < \pi(i)}} |\alpha_j|,
+\qquad
+S_{\mathrm{above}}(i) = \sum_{\substack{j < i \\ \pi(j) > \pi(i)}} |\alpha_j|.
+\]
+Then $S_{\mathrm{below}}(i) \le 1$ and $S_{\mathrm{above}}(i) \le 1$. Consequently, the position-to-value shift of block $i$ satisfies
+\[
+t_i - s_i = S_{\mathrm{below}}(i) - S_{\mathrm{above}}(i) \in \{-1, 0, +1\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $R_i$ be the subword of $\sigma$ formed by all entries belonging to blocks $\alpha_j$ with $j > i$ and $\pi(j) < \pi(i)$, so $|R_i| = S_{\mathrm{below}}(i)$. Every entry of $R_i$ lies strictly below and to the right of every entry of the copy of $\alpha_i$ in $\sigma$. Since $\alpha_i$ contains $12$, $R_i$ cannot contain $21$ (otherwise $12 \ominus 21 = 3421$ occurs in $\sigma$). Since $\alpha_i$ contains $21$, $R_i$ cannot contain $12$ (otherwise $21 \ominus 12 = 4312$ occurs in $\sigma$). Any word of length $\ge 2$ with distinct entries contains either $12$ or $21$, so $|R_i| \le 1$. By the symmetric argument on the subword $L_i$ of entries in blocks $\alpha_j$ with $j < i$ and $\pi(j) > \pi(i)$, we obtain $S_{\mathrm{above}}(i) = |L_i| \le 1$. Finally,
+\[
+s_i = \sum_{\substack{j < i \\ \pi(j) < \pi(i)}} |\alpha_j| + S_{\mathrm{above}}(i),
+\qquad
+t_i = \sum_{\substack{j < i \\ \pi(j) < \pi(i)}} |\alpha_j| + S_{\mathrm{below}}(i),
+\]
+so $t_i - s_i = S_{\mathrm{below}}(i) - S_{\mathrm{above}}(i) \in \{-1, 0, +1\}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We induct on $n = |\sigma| = |\tau|$. For $n = 1$, $\sigma = \tau = 1$. Assume $n \ge 2$ and let $G = G_\sigma \cong G_\tau$. Consider the root of the modular decomposition tree of $G$.
+
+\emph{Case 1: $G$ is disconnected (parallel root).} Then $\sigma = \sigma_1 \oplus \cdots \oplus \sigma_r$ and $\tau = \tau_1 \oplus \cdots \oplus \tau_r$ ($r \ge 2$), where the connected components $\{G_{\sigma_j}\}$ and $\{G_{\tau_j}\}$ agree up to isomorphism. Since each $\sigma_j, \tau_j \in \Av(3421, 4312)$ has length $< n$, the induction hypothesis gives $\ct(\sigma_j) = \ct(\tau_{f(j)})$ for a bijection $f$, hence $\ct(\sigma) = \biguplus_j \ct(\sigma_j) = \biguplus_j \ct(\tau_j) = \ct(\tau)$.
+
+\emph{Case 2: $\overline{G}$ is disconnected (series root).} Both $\sigma$ and $\tau$ are skew-decomposable, and the co-connected components of $G$ determine the multiset of isomorphism classes of their $\ominus$-indecomposable summands. Applying Lemma~\ref{lem:series}:
+\begin{itemize}
+\item If $G = K_n$, then $\sigma = \tau = \delta_n$.
+\item If $G = K_{a,b}$ with $a, b \ge 2$, then $\sigma, \tau \in \{\iota_a \ominus \iota_b, \iota_b \ominus \iota_a\}$. Since $(\iota_a \ominus \iota_b)^{-1} = \iota_b \ominus \iota_a$, Lemma~\ref{lem:sym} gives $\ct(\sigma) = \ct(\tau)$.
+\item If $G$ has three co-connected components, one of size $\ge 2$ and two of size $1$, then $\sigma = 1 \ominus \alpha \ominus 1$ and $\tau = 1 \ominus \beta \ominus 1$ where $\alpha, \beta$ are layered with $G_\alpha \cong G_\beta$. Then $\ct(\sigma) = \{2\} \uplus \ct(\alpha) = \{2\} \uplus \ct(\beta) = \ct(\tau)$.
+\item If $G$ has two co-connected components, one of size $1$ and one of size $\ge 2$, then $\sigma \in \{1\ominus\alpha, \alpha\ominus 1\}$ and $\tau \in \{1\ominus\beta, \beta\ominus 1\}$ with $G_\alpha \cong G_\beta$. By Lemma~\ref{lem:sym}, replacing $\sigma$ by $\sigma^{\rc}$ if $\sigma = \alpha\ominus 1$ and $\tau$ by $\tau^{\rc}$ if $\tau = \beta\ominus 1$ preserves cycle type, graph isomorphism, and membership in $\Av(3421, 4312)$, reducing to $\sigma = 1 \ominus \alpha$ and $\tau = 1 \ominus \beta$ with $\alpha, \beta \in \Av(312, 3421)$ and $G_\alpha \cong G_\beta$. By Lemma~\ref{lem:av312}, $\ct(\sigma) = \ct(\tau)$.
+\end{itemize}
+
+\emph{Case 3: Both $G$ and $\overline{G}$ are connected (prime root, $n \ge 4$).} Let $M_1,\dots,M_m$ ($m \ge 4$) be the maximal proper modules of $G_\sigma$, and let $Q_\sigma = G_\sigma / \{M_1,\dots,M_m\}$ be the prime quotient graph, realized by a simple permutation $\pi_\sigma \in S_m$, so $\sigma = \pi_\sigma[\alpha_1,\dots,\alpha_m]$. Similarly $\tau = \pi_\tau[\beta_1,\dots,\beta_m]$ for a simple permutation $\pi_\tau \in S_m$ realizing $Q_\tau$.
+
+A graph isomorphism $\phi : G_\sigma \to G_\tau$ maps maximal proper modules to maximal proper modules, inducing a graph isomorphism $\bar{\phi} : Q_\sigma \to Q_\tau$. Both $Q_\sigma$ and $\overline{Q_\sigma}$ are prime comparability graphs. For any realizing permutation $\pi$, orienting $Q$ by inversions ($i \to j$ when $i < j$ and $\pi(i) > \pi(j)$) and $\overline{Q}$ by non-inversions ($i \to j$ when $i < j$ and $\pi(i) < \pi(j)$) gives a pair $(F_\pi, E_\pi)$ of transitive orientations that uniquely determines the position order $F_\pi \cup E_\pi$ and value order $F_\pi^{\mathrm{op}} \cup E_\pi$, and hence uniquely determines $\pi$ and the vertex numbering $1,\dots,m$. By Gallai's theorem~\cite{Gallai67}, each of $Q_\sigma$ and $\overline{Q_\sigma}$ has exactly two transitive orientations (a single orientation and its reversal). The four combinations $(F_{\pi_\sigma}^{\pm}, E_{\pi_\sigma}^{\pm})$ correspond precisely to the four symmetries $\{\pi_\sigma, \pi_\sigma^{-1}, \pi_\sigma^{\rc}, (\pi_\sigma^{-1})^{\rc}\}$. Pulling back $(F_{\pi_\tau}, E_{\pi_\tau})$ along $\bar{\phi}$ yields one of these four pairs; therefore, after replacing $\tau$ by the corresponding symmetry in $\mathcal{S}(\tau)$ (which by Lemma~\ref{lem:sym} preserves $\ct(\tau)$, $G_\tau$, and membership in $\Av(3421, 4312)$), we have $\pi_\tau = \pi_\sigma =: \pi$ and $\bar{\phi} = \id_{[m]}$, meaning $G_{\alpha_i} \cong G_{\beta_i}$ (and in particular $|\alpha_i| = |\beta_i|$) for every $i \in [m]$.
+
+Since $|\alpha_i| = |\beta_i|$ for all $i \in [m]$, the position interval $I_i = \{s_i+1,\dots,s_i+k_i\}$ and value interval $J_i = \{t_i+1,\dots,t_i+k_i\}$ are identical in $\sigma$ and $\tau$ for every $i \in [m]$. We transform $\sigma = \pi[\alpha_1,\dots,\alpha_m]$ into $\tau = \pi[\beta_1,\dots,\beta_m]$ by replacing $\alpha_i$ with $\beta_i$ one index $i$ at a time, and show that each step preserves the cycle type:
+\begin{itemize}
+\item If $\alpha_i$ is monotone ($\iota_{k_i}$ or $\delta_{k_i}$), then $G_{\alpha_i}$ is either $\overline{K}_{k_i}$ or $K_{k_i}$, which has a unique realizing permutation, so $\beta_i = \alpha_i$ already.
+\item If $\alpha_i$ is non-monotone (contains both $12$ and $21$), then $G_{\beta_i} \cong G_{\alpha_i}$ has at least one edge and at least one non-edge, so $\beta_i$ is also non-monotone. By Lemma~\ref{lem:shift}, $S_{\mathrm{below}}(i) \le 1$, $S_{\mathrm{above}}(i) \le 1$, and $t_i - s_i \in \{-1, 0, +1\}$.
+  \begin{itemize}
+  \item If $t_i - s_i = 0$, then by Lemma~\ref{lem:stitch}(1) and the induction hypothesis on $\alpha_i, \beta_i \in \Av(3421, 4312)$ (since $k_i < n$), replacing $\alpha_i$ by $\beta_i$ preserves the cycle type.
+  \item If $t_i - s_i = +1$, then $S_{\mathrm{below}}(i) = 1$, so there is an element strictly below and to the right of block $i$ in both $\sigma$ and $\tau$. Hence $\alpha_i \ominus 1$ is a subpattern of $\sigma$ and $\beta_i \ominus 1$ is a subpattern of $\tau$, which forces $\alpha_i, \beta_i \in \Av(231, 4312)$. By Lemma~\ref{lem:av312} and Lemma~\ref{lem:stitch}(2), replacing $\alpha_i$ by $\beta_i$ preserves the cycle type.
+  \item If $t_i - s_i = -1$, then $S_{\mathrm{above}}(i) = 1$, so $1 \ominus \alpha_i$ and $1 \ominus \beta_i$ are subpatterns of $\sigma$ and $\tau$, forcing $\alpha_i, \beta_i \in \Av(312, 3421)$. By Lemma~\ref{lem:av312} and Lemma~\ref{lem:stitch}(3), replacing $\alpha_i$ by $\beta_i$ preserves the cycle type.
+  \end{itemize}
+\end{itemize}
+After $m$ steps we reach $\tau$, proving $\ct(\sigma) = \ct(\tau)$.
+\end{proof}
+
+\begin{remark}[Remaining open questions]
+Theorem~\ref{thm:main} and Corollary~\ref{cor:count} resolve Conjectures~8.3 and~8.5 of~\cite{MTV26}. The broader classification questions in Section~8 of~\cite{MTV26}---in particular Questions~8.1, 8.2, 8.4, 8.7, and~8.8 (such as characterizing all subclasses of $\Av(4231)$ on which cycle count or cycle type is a graph invariant)---remain open.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Gallai67}
+T.~Gallai,
+\emph{Transitiv orientierbare Graphen},
+Acta Math.\ Acad.\ Sci.\ Hungar.\ \textbf{18} (1967), 25--66.
+
+\bibitem{MTV26}
+S.~Mandrick, B.~E.~Tenner, and V.~Vatter,
+\emph{Reflections in graphs},
+arXiv:2611.33575, November 2026.
+\end{thebibliography}
+
+\end{document}
